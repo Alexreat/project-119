@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Project 119</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#080A0C">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Project 119">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#080A0C;color:#F5F7FA;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{min-height:100%;display:grid;place-content:center;gap:14px;padding:24px max(24px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom));max-width:440px;margin:auto}
+img{width:88px;height:88px;border-radius:20px}h1{margin:0;font-size:30px;line-height:1.1}p{margin:0;color:#a5adb8}
+input{width:100%;min-height:52px;border-radius:13px;border:1.5px solid #323b45;background:#12161A;color:#F5F7FA;font:inherit;padding:10px 14px}input:focus{outline:none;border-color:#B7FF35}
+button{width:100%;min-height:52px;border:0;border-radius:13px;background:#B7FF35;color:#0a0d06;font:inherit;font-weight:700}button:disabled{opacity:.5}
+#m{color:#FFB547;min-height:1.5em}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="lock" hidden>
+<img src="icon-192.png" alt="">
+<h1>Project 119</h1>
+<p>Private app. Enter the access code once on this device.</p>
+<form id="f"><input id="c" aria-label="Access code" placeholder="Access code" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"><p id="m" role="status"></p><button id="b">Open</button></form>
+</main>
+<script>
+{
+'use strict';
+const APP='app-c39257c95f.txt',SALT='j3cv09QW7GDbadaN5OjjnA==',ITER=600000;
+const $=i=>document.getElementById(i),say=t=>{$('m').textContent=t};
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const store=(mode,fn)=>new Promise((ok,no)=>{const r=indexedDB.open('project119-lock',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('k',mode),q=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=()=>{d.close();no(t.error)}}});
+/* the code never leaves the device: it only turns into a key that opens the locked file */
+const derive=async c=>{const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(c.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'')),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(SALT),iterations:ITER},b,{name:'AES-GCM',length:256},false,['decrypt'])};
+let file;const get=()=>file||(file=fetch(APP).then(r=>{if(!r.ok)throw new Error('net');return r.text()}).catch(e=>{file=null;throw new Error('net')}));
+const open_=async k=>{const raw=un((await get()).trim());const gz=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},k,raw.slice(12));const html=await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return html};
+const show=html=>{document.open();document.write(html);document.close()};
+const why=e=>e&&e.message==='net'?'No connection. Connect to the internet for this first opening, then try again.':'That code did not work. Check the spelling and try again.';
+(async()=>{
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ let k=null;try{k=await store('readonly',s=>s.get('key'))}catch(e){}
+ if(k){try{return show(await open_(k))}catch(e){$('lock').hidden=false;return say(e.message==='net'?why(e):'The app was updated with a new access code. Enter the new one.')}}
+ $('lock').hidden=false;
+})();
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();if(!$('c').value.trim())return say('Type the access code first.');$('b').disabled=true;say('Opening…');try{const k=await derive($('c').value),h=await open_(k);try{await store('readwrite',s=>s.put(k,'key'))}catch(e){}show(h)}catch(e){say(why(e));$('b').disabled=false}});
+}
+</script>
+</body>
+</html>
