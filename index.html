@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#080A0C">
+<meta name="theme-color" content="#0C2538">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,12 +16,13 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
-*{box-sizing:border-box}html,body{height:100%;margin:0;background:#080A0C;color:#F5F7FA;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#0C2538;color:#FFF;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:radial-gradient(120% 42% at 92% 0,#215F7A 0,transparent 70%),radial-gradient(120% 42% at 0 46%,#1A4677 0,transparent 70%),radial-gradient(110% 38% at 100% 88%,#2F4A85 0,transparent 70%),#0C2538}
 main{min-height:100%;display:grid;place-content:center;gap:14px;padding:24px max(24px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom));max-width:440px;margin:auto}
-img{width:88px;height:88px;border-radius:20px}h1{margin:0;font-size:30px;line-height:1.1}p{margin:0;color:#a5adb8}
-input{width:100%;min-height:52px;border-radius:13px;border:1.5px solid #323b45;background:#12161A;color:#F5F7FA;font:inherit;padding:10px 14px}input:focus{outline:none;border-color:#B7FF35}
-button{width:100%;min-height:52px;border:0;border-radius:13px;background:#B7FF35;color:#0a0d06;font:inherit;font-weight:700}button:disabled{opacity:.5}
-#m{color:#FFB547;min-height:1.5em}[hidden]{display:none!important}
+img{width:88px;height:88px;border-radius:20px}h1{margin:0;font-size:32px;font-weight:300;letter-spacing:-.02em;line-height:1.1}p{margin:0;color:#BDD2E4}
+input{width:100%;min-height:52px;border-radius:16px;border:1.5px solid #8FD0FF66;background:#04142680;color:#FFF;font:inherit;padding:10px 16px}input:focus{outline:none;border-color:#A5E8FF}
+button{width:100%;min-height:52px;border:0;border-radius:26px;background:#FFF;color:#08263F;font:inherit;font-weight:700}button:disabled{opacity:.5}
+#m{color:#FFC870;min-height:1.5em}[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -34,7 +35,7 @@ button{width:100%;min-height:52px;border:0;border-radius:13px;background:#B7FF35
 <script>
 {
 'use strict';
-const APP='app-860a2b33b7.txt',SALT='j3cv09QW7GDbadaN5OjjnA==',ITER=600000;
+const APP='app-3d508ed6c1.txt',SALT='j3cv09QW7GDbadaN5OjjnA==',ITER=600000;
 const $=i=>document.getElementById(i),say=t=>{$('m').textContent=t};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const store=(mode,fn)=>new Promise((ok,no)=>{const r=indexedDB.open('project119-lock',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('k',mode),q=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=()=>{d.close();no(t.error)}}});
