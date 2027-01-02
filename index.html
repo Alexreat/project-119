@@ -35,7 +35,7 @@ button{width:100%;min-height:52px;border:0;border-radius:26px;background:#FFF;co
 <script>
 {
 'use strict';
-const APP='app-9fa91b927b.txt',SALT='j3cv09QW7GDbadaN5OjjnA==',ITER=600000;
+const APP='app-538976c7a6.txt',SALT='j3cv09QW7GDbadaN5OjjnA==',ITER=600000;
 const $=i=>document.getElementById(i),say=t=>{$('m').textContent=t};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const store=(mode,fn)=>new Promise((ok,no)=>{const r=indexedDB.open('project119-lock',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('k',mode),q=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=()=>{d.close();no(t.error)}}});

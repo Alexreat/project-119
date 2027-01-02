@@ -1,5 +1,5 @@
 /* Keeps the app working offline. Only ever caches this app's own files. */
-const C='p119-9fa91b927b',F=['./','manifest.webmanifest','icon-180.png','icon-192.png','app-9fa91b927b.txt'];
+const C='p119-538976c7a6',F=['./','manifest.webmanifest','icon-180.png','icon-192.png','app-538976c7a6.txt'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('p119-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
